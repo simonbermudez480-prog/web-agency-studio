@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Agency Studio · VE — Fábrica de Demos y CRM WhatsApp</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2'%3E%3Crect width='18' height='14' x='3' y='4' rx='2'/%3E%3Cline x1='8' x2='16' y1='21' y2='21'/%3E%3Cline x1='12' x2='12' y1='18' y2='21'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qTheme = params.get("theme");
+        var saved = localStorage.getItem("studio_crm_theme");
+        var mode = (qTheme === "light" || qTheme === "dark") ? qTheme : (saved || "dark");
+        document.documentElement.classList.remove("dark", "light");
+        document.documentElement.classList.add(mode);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="4" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="18" y2="21"/></svg>
+        </div>
+        <div>
+          <strong class="brand-title">Web Agency Studio · VE</strong>
+          <span class="brand-sub">Maracaibo · Valencia · Ciudad Bolívar</span>
+        </div>
+      </div>
+
+      <nav class="city-tabs" aria-label="Filtrar por ciudad">
+        <button type="button" class="city-pill is-active" data-city="all">Todas</button>
+        <button type="button" class="city-pill" data-city="maracaibo">Maracaibo</button>
+        <button type="button" class="city-pill" data-city="valencia">Valencia</button>
+        <button type="button" class="city-pill" data-city="ciudad_bolivar">Ciudad Bolívar</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="vercel-pill" id="ag-queue-pill" title="Páginas en cola para diseño artesanal">Cola Antigravity: 0</span>
+        <span class="vercel-pill" id="vercel-status-pill" title="Estado de autenticación Vercel">Vercel: Verificando</span>
+        <button type="button" class="btn-secondary" id="open-manual-modal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+          <span>Nuevo Lead</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar entre modo oscuro y claro">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell main-content">
+    <section class="kpi-strip" aria-label="Indicadores del embudo">
+      <article class="kpi-card">
+        <span class="kpi-label">Negocios Guardados</span>
+        <strong class="kpi-value" id="kpi-total">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Sin Web + WhatsApp +58</span>
+        <strong class="kpi-value kpi-hot" id="kpi-hot">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Demos Web Listas</span>
+        <strong class="kpi-value" id="kpi-demos">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Publicadas Vercel</span>
+        <strong class="kpi-value" id="kpi-vercel">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Contactados / Cerrados</span>
+        <strong class="kpi-value" id="kpi-pipeline">0 / 0</strong>
+      </article>
+    </section>
+
+    <section class="prospector-card" aria-label="Buscador abierto de negocios sin web">
+      <div class="prospector-head">
+        <div>
+          <h1>Prospector Seguro (OpenStreetMap + Google Places opcional)</h1>
+          <p>Encuentra negocios reales sin página web en Maracaibo, Valencia y Ciudad Bolívar y ármales un demo al instante.</p>
+        </div>
+        <div class="prospector-secondary">
+          <button type="button" class="btn-secondary" id="seed-examples-btn">Cargar 3 Ejemplos</button>
+          <button type="button" class="btn-secondary" id="open-import-modal">Pegar Lista</button>
+        </div>
+      </div>
+
+      <form id="prospect-form" class="prospector-controls">
+        <label class="ctrl-field">
+          <span>Ciudad</span>
+          <select id="prospect-city">
+            <option value="maracaibo">Maracaibo (Zulia)</option>
+            <option value="valencia">Valencia (Carabobo)</option>
+            <option value="ciudad_bolivar">Ciudad Bolívar (Bolívar)</option>
+          </select>
+        </label>
+
+        <label class="ctrl-field">
+          <span>Rubro objetivo</span>
+          <select id="prospect-vertical">
+            <option value="all">Todos los rubros</option>
+            <option value="autopartes">Autopartes y Repuestos</option>
+            <option value="ferreteria">Ferreterías y Materiales</option>
+            <option value="restaurante">Restaurantes y Cafés</option>
+            <option value="servicios">Barberías, Talleres, Clínicas y Servicios</option>
+          </select>
+        </label>
+
+        <label class="check-field">
+          <input type="checkbox" id="prospect-no-web" checked />
+          <span>Solo sin página web</span>
+        </label>
+
+        <button type="submit" class="btn-primary" id="run-prospect-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Buscar Negocios Reales</span>
+        </button>
+      </form>
+
+      <div class="status-banner" id="prospect-feedback" hidden></div>
+    </section>
+
+    <section class="workspace-split">
+      <div class="panel leads-panel">
+        <div class="panel-toolbar">
+          <label class="search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="filter-search" placeholder="Filtrar por nombre, dirección o teléfono..." aria-label="Filtrar negocios guardados" />
+          </label>
+
+          <div class="filter-group">
+            <select id="filter-vertical" aria-label="Filtrar por rubro">
+              <option value="all">Todos los rubros</option>
+              <option value="autopartes">Autopartes y Repuestos</option>
+              <option value="ferreteria">Ferretería</option>
+              <option value="restaurante">Restaurante / Café</option>
+              <option value="servicios">Servicios / Taller / Salud</option>
+              <option value="comercio">Comercio</option>
+            </select>
+
+            <select id="filter-status" aria-label="Filtrar por etapa">
+              <option value="all">Todas las etapas</option>
+              <option value="nuevo">Nuevo</option>
+              <option value="demo_lista">Demo lista</option>
+              <option value="captura_lista">Captura lista</option>
+              <option value="contactado">Contactado</option>
+              <option value="respondio">Respondió</option>
+              <option value="cerrado">Cerrado</option>
+              <option value="descartado">Descartado</option>
+            </select>
+
+            <label class="check-field compact">
+              <input type="checkbox" id="filter-only-wa" />
+              <span>Solo WhatsApp +58</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="leads-list" class="leads-list"></div>
+      </div>
+
+      <aside class="panel inspector-panel" id="inspector-panel">
+        <div id="inspector-empty" class="inspector-empty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+          <h2>Selecciona un negocio</h2>
+          <p>Haz clic en cualquier negocio de la lista para generar su web a medida, capturar su vista previa y preparar el mensaje humano de WhatsApp.</p>
+        </div>
+
+        <div id="inspector-content" class="inspector-content" hidden>
+          <div class="insp-header">
+            <div>
+              <div class="insp-badges" id="insp-badges"></div>
+              <h2 id="insp-name">-</h2>
+              <p class="insp-address" id="insp-address">-</p>
+            </div>
+            <button type="button" class="btn-danger-ghost" id="insp-delete-btn" title="Eliminar lead">Eliminar</button>
+          </div>
+
+          <div class="insp-grid-controls">
+            <label class="ctrl-field">
+              <span>WhatsApp / Teléfono (+58)</span>
+              <div class="inline-edit">
+                <input type="text" id="insp-phone-input" placeholder="Ej. 0414-1234567" />
+                <button type="button" class="btn-secondary" id="insp-save-phone-btn">Guardar</button>
+              </div>
+            </label>
+
+            <label class="ctrl-field">
+              <span>Precio oferta (USD)</span>
+              <input type="number" id="insp-price-input" value="35" min="5" max="2000" />
+            </label>
+          </div>
+
+          <div class="insp-card">
+            <div class="card-row-head">
+              <h3>1. Fábrica de Demo Web &amp; Antigravity</h3>
+              <div class="insp-badges">
+                <span class="tag-subtle" id="insp-version-badge">v0</span>
+                <span class="tag-subtle" id="insp-style-badge">Sin diseño</span>
+                <span class="tag-subtle" id="insp-demo-status">Sin generar</span>
+              </div>
+            </div>
+
+            <div class="style-picker-row">
+              <label class="ctrl-field">
+                <span>Dirección de diseño (anti-slop)</span>
+                <select id="insp-style-select">
+                  <option value="auto">Rotar estilo automático (nuevo cada clic)</option>
+                  <option value="editorial_poster">Editorial Poster (Color pleno + Filas)</option>
+                  <option value="gallery_split">Galería Split (Hero dividido + 2 cols)</option>
+                  <option value="noir_atelier">Noir Atelier (Obsidiana + Crema)</option>
+                  <option value="daylight_press">Daylight Press (Papel + Imprenta)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn-primary" id="insp-generate-btn">Generar / Regenerar Nuevo Diseño</button>
+              <a class="btn-secondary" id="insp-open-demo-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir Demo</a>
+              <button type="button" class="btn-secondary" id="insp-capture-btn">Capturar Fotos</button>
+              <button type="button" class="btn-accent" id="insp-deploy-btn">Publicar en Vercel</button>
+            </div>
+
+            <div class="deploy-box" id="insp-vercel-box" hidden></div>
+
+            <div class="live-preview-box" id="insp-live-preview" hidden>
+              <div class="card-row-head">
+                <span class="live-preview-label">Vista Previa en Vivo</span>
+                <div class="segmented" role="group" aria-label="Ancho de vista previa">
+                  <button type="button" class="seg-btn is-active" id="preview-desktop-btn">Desktop</button>
+                  <button type="button" class="seg-btn" id="preview-mobile-btn">Móvil (390px)</button>
+                </div>
+              </div>
+              <div class="iframe-stage" id="insp-iframe-stage">
+                <iframe id="insp-live-frame" title="Vista previa de la web generada" loading="lazy"></iframe>
+              </div>
+            </div>
+
+            <div class="ag-request-box">
+              <div class="card-row-head">
+                <strong>Pedir Página 100% Artesanal a Antigravity</strong>
+                <span class="tag-subtle" id="insp-build-badge">Modo instantáneo</span>
+              </div>
+              <textarea id="ag-brief-input" rows="2" placeholder="Indícame qué quieres destacar (ej. fotos reales de taller, repuestos Toyota/Mitsubishi, diseño editorial oscuro)..."></textarea>
+              <div class="action-row">
+                <button type="button" class="btn-secondary" id="ag-request-btn">Solicitar Diseño a Antigravity</button>
+              </div>
+              <div class="deploy-box" id="ag-command-box" hidden>
+                <div class="ag-cmd-help">Pega este comando en el chat de Antigravity para que construya esta web a medida:</div>
+                <textarea id="ag-command-text" rows="2" readonly aria-label="Comando para Antigravity"></textarea>
+                <div class="action-row">
+                  <button type="button" class="btn-primary" id="copy-ag-cmd-btn">Copiar Comando para Chat</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-thumbs" id="insp-thumbs" hidden>
+              <a id="thumb-desktop-link" href="#" target="_blank" rel="noopener noreferrer" class="thumb-card">
+                <img id="thumb-desktop-img" alt="Captura desktop de la web demo" />
+                <span>Captura Desktop (clic para descargar/enviar)</span>
+              </a>
+              <a id="thumb-mobile-link" href="#" target="_blank" rel="noopener noreferrer" class="thumb-card">
+                <img id="thumb-mobile-img" alt="Captura móvil de la web demo" />
+                <span>Captura Móvil (390px)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="insp-card">
+            <div class="card-row-head">
+              <h3>2. Primer Contacto Seguro (WhatsApp)</h3>
+              <div class="segmented" role="group" aria-label="Tipo de mensaje inicial">
+                <button type="button" class="seg-btn is-active" id="pitch-mode-photo">Con Foto Previa</button>
+                <button type="button" class="seg-btn" id="pitch-mode-link">Con Link Directo</button>
+              </div>
+            </div>
+
+            <textarea id="insp-pitch-text" rows="4" aria-label="Mensaje inicial sugerido"></textarea>
+
+            <div class="action-row">
+              <button type="button" class="btn-secondary" id="copy-pitch-btn">Copiar Mensaje</button>
+              <a class="btn-whatsapp" id="open-wa-pitch-btn" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp (wa.me)</a>
+              <button type="button" class="btn-secondary" id="mark-contacted-btn">Marcar Contactado</button>
+            </div>
+          </div>
+
+          <div class="insp-card">
+            <div class="card-row-head">
+              <h3>3. Copiloto de Respuestas (Dueño / Encargado / Empleado)</h3>
+              <span class="role-badge" id="insp-role-badge">Por Confirmar</span>
+            </div>
+
+            <label class="ctrl-field">
+              <span>Pega aquí lo que respondió el negocio en WhatsApp:</span>
+              <textarea id="reply-input-text" rows="3" placeholder="Ej. 'Buenas, yo solo atiendo aquí, le digo al dueño' o 'Soy el encargado, pásamelo para verlo' o 'Soy el dueño, cuánto sale?'"></textarea>
+            </label>
+
+            <div class="action-row">
+              <button type="button" class="btn-primary" id="analyze-reply-btn">Analizar Rol y Redactar Respuesta</button>
+              <button type="button" class="btn-secondary" id="export-brief-btn">Exportar Brief a Antigravity</button>
+            </div>
+
+            <div id="copilot-result-box" class="copilot-result" hidden>
+              <div class="copilot-meta">
+                <strong id="copilot-role-label">-</strong>
+                <span id="copilot-confidence">-</span>
+              </div>
+              <p class="copilot-tip" id="copilot-tip"></p>
+              <p class="copilot-next" id="copilot-next"></p>
+              <textarea id="copilot-reply-text" rows="5" aria-label="Respuesta recomendada"></textarea>
+              <div class="action-row">
+                <button type="button" class="btn-secondary" id="copy-reply-btn">Copiar Respuesta</button>
+                <a class="btn-whatsapp" id="open-wa-reply-btn" href="#" target="_blank" rel="noopener noreferrer">Responder en WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Modal Nuevo Lead -->
+  <div class="modal-backdrop" id="manual-modal" hidden role="dialog" aria-modal="true" aria-labelledby="manual-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="manual-modal-title">Agregar Negocio Manualmente</h2>
+        <button type="button" class="icon-btn" id="close-manual-modal" aria-label="Cerrar ventana">X</button>
+      </div>
+      <form id="manual-lead-form" class="modal-form">
+        <label class="ctrl-field">
+          <span>Nombre del negocio *</span>
+          <input type="text" id="m-name" required placeholder="Ej. Ferretería El Sol" />
+        </label>
+        <div class="two-col">
+          <label class="ctrl-field">
+            <span>Ciudad</span>
+            <select id="m-city">
+              <option value="maracaibo">Maracaibo</option>
+              <option value="valencia">Valencia</option>
+              <option value="ciudad_bolivar">Ciudad Bolívar</option>
+            </select>
+          </label>
+          <label class="ctrl-field">
+            <span>Rubro</span>
+            <select id="m-vertical">
+              <option value="">Detectar automático</option>
+              <option value="autopartes">Autopartes y Repuestos</option>
+              <option value="ferreteria">Ferretería</option>
+              <option value="restaurante">Restaurante / Café</option>
+              <option value="servicios">Barbería / Taller / Clínica</option>
+              <option value="comercio">Comercio Local</option>
+            </select>
+          </label>
+        </div>
+        <label class="ctrl-field">
+          <span>WhatsApp o Teléfono (+58 / 0414...)</span>
+          <input type="text" id="m-phone" placeholder="Ej. 0414-5551234" />
+        </label>
+        <label class="ctrl-field">
+          <span>Dirección / Sector</span>
+          <input type="text" id="m-address" placeholder="Ej. Av. Bella Vista, Maracaibo" />
+        </label>
+        <button type="submit" class="btn-primary full-width">Guardar Lead y Generar Pitch</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Importar Lista -->
+  <div class="modal-backdrop" id="import-modal" hidden role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="import-modal-title">Importar Lista Rápida (CSV o "|")</h2>
+        <button type="button" class="icon-btn" id="close-import-modal" aria-label="Cerrar ventana">X</button>
+      </div>
+      <form id="import-lead-form" class="modal-form">
+        <label class="ctrl-field">
+          <span>Ciudad por defecto</span>
+          <select id="imp-default-city">
+            <option value="maracaibo">Maracaibo</option>
+            <option value="valencia">Valencia</option>
+            <option value="ciudad_bolivar">Ciudad Bolívar</option>
+          </select>
+        </label>
+        <label class="ctrl-field">
+          <span>Pega líneas: Nombre | Ciudad | Rubro | Teléfono | Dirección</span>
+          <textarea id="imp-raw-lines" rows="6" placeholder="Ferretería Norte | Maracaibo | ferreteria | 0414-5550101 | Av. Fuerzas Armadas&#10;Parrilla Express | Valencia | restaurante | 0424-5550202 | Av. Bolívar Norte"></textarea>
+        </label>
+        <button type="submit" class="btn-primary full-width">Importar Negocios</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="crm-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
